@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 1/6 TLinh ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3b6);
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+}
+
+#title{
+    color:white;
+    font-size:4rem;
+    margin-bottom:40px;
+    transition:all .8s ease;
+    text-shadow:0 4px 15px rgba(0,0,0,.25);
+}
+
+.titleTop{
+    font-size:3rem !important;
+    margin-bottom:20px !important;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#openBtn{
+    background:white;
+    color:#ff4d6d;
+}
+
+.card{
+    display:none;
+    width:700px;
+    max-width:90vw;
+    background:rgb(0,255,255);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    animation:appear .8s ease;
+}
+
+.card p{
+    line-height:1.9;
+    font-size:18px;
+    color:#222;
+}
+
+.signature{
+    margin-top:20px;
+    font-weight:bold;
+    color:#d40000;
+}
+
+.nextBtn{
+    margin-top:25px;
+}
+
+.backBtn{
+    margin-top:30px;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart{
+    position:absolute;
+    animation:float linear forwards;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-20vh);
+        opacity:0;
+    }
+}
+
+@keyframes beat{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.2);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+.bigHeart{
+    font-size:180px;
+    animation:beat 1s infinite;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title">🎈 Happy 1/6 BestFen 🎈</h1>
+
+<button id="openBtn" onclick="openLetter()">
+💌Click to Open
+</button>
+
+<div class="card" id="letter">
+
+    <!-- TRANG THƯ -->
+    <div id="page1">
+
+        <h2>🌸 Chúc Mừng Ngày Quốc Tế Thiếu Nhi 🌸</h2>
+
+        <br>
+
+        <p>
+        Gửi Em ❤️
+
+        <br><br>
+
+        Chúc Yêu có một ngày 1/6 thật vui vẻ,
+        luôn giữ được nụ cười rạng rỡ và sự đáng yêu của mình.
+
+        <br><br>
+
+        Mong rằng mỗi ngày của Eiu đều tràn ngập niềm vui,
+        những điều may mắn và thật nhiều tiếng cười.
+
+        <br><br>
+
+        Dù có lớn thêm bao nhiêu tuổi,
+        hôm nay vẫn là ngày để bạn được yêu thương nhiều hơn một chút. 🌷
+        Với Anh thì Eiu vẫn là eim Pé nhớ❤️
+
+        <br><br>
+
+        Chúc Eiu sức khỏe, hạnh phúc và gặp thật nhiều điều tốt đẹp.
+
+        <br><br>
+
+        ❤️❤️
+        </p>
+
+        <div class="signature">
+        </div>
+
+        <button class="nextBtn" onclick="nextPage()">
+        ➜ Kế tiếp
+        </button>
+
+    </div>
+
+    <!-- TRANG YÊU EM -->
+    <div id="page2" style="display:none;">
+
+        <h2 style="font-size:65px;color:red;">
+        Anh Yêu Em ❤️
+        </h2>
+
+        <br>
+
+        <div class="bigHeart">
+        ❤️
+        </div>
+        <p>
+         Mỗi ngày thương nhau thêm một xíu nhé ❤️
+
+        <br><br>
+
+        <button class="backBtn" onclick="backPage()">
+        ⬅ Quay lại thư
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+function openLetter(){
+
+    document.getElementById("openBtn").style.display="none";
+
+    document.getElementById("letter").style.display="block";
+
+    document.getElementById("title").classList.add("titleTop");
+}
+
+function nextPage(){
+
+    document.getElementById("page1").style.display="none";
+
+    document.getElementById("page2").style.display="block";
+}
+
+function backPage(){
+
+    document.getElementById("page2").style.display="none";
+
+    document.getElementById("page1").style.display="block";
+}
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,250);
+
+</script>
+
+</body>
